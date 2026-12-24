@@ -1,0 +1,27 @@
+# Komodo Stack: viralang-website
+# Next.js website for viralang.org running behind boostfy-caddy on the shared `boostfy-net` network.
+#
+# In Komodo:
+#   Repo: viralang/vira-language-website (branch: main)
+#   File Paths: docker-compose.komodo.yml
+#   Requires: `boostfy-infra` stack deployed first (provides `boostfy-net` and Caddy routing viralang.org -> viralang:3000).
+
+services:
+  viralang:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: viralang
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+      NEXT_TELEMETRY_DISABLED: "1"
+    networks:
+      - boostfy-net
+
+networks:
+  boostfy-net:
+    external: true
+
